@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ingest.oaicopilot_ingest import import_logs, init_db, is_small_session_start, model_display_name
+from ingest.oaicopilot_ingest import import_logs, init_db, is_small_session_start, model_display_name, normalize_existing_model_ids
 
 
 def event(ts, tag, data):
@@ -155,9 +155,63 @@ class IngestTests(unittest.TestCase):
         self.assertEqual(rows[0]["message_counts"], "40,42")
         self.assertEqual(rows[1]["message_counts"], "7")
 
+    def test_small_message_count_can_resume_previous_model_after_interruption(self):
+        tmp, conn, logs = self.make_db_and_logs(
+            [
+                start("2026-05-22T10:00:00Z", "openai/gpt-a", 3),
+                usage("2026-05-22T10:00:01Z", "openai/gpt-a"),
+                end("2026-05-22T10:00:02Z", "openai/gpt-a"),
+                start("2026-05-22T10:00:03Z", "openai/gpt-b", 7),
+                usage("2026-05-22T10:00:04Z", "openai/gpt-b"),
+                end("2026-05-22T10:00:05Z", "openai/gpt-b"),
+                start("2026-05-22T10:00:06Z", "openai/gpt-a", 5),
+                usage("2026-05-22T10:00:07Z", "openai/gpt-a"),
+                end("2026-05-22T10:00:08Z", "openai/gpt-a"),
+            ]
+        )
+        import_logs(conn, logs)
+        rows = conn.execute(
+            "SELECT process_id, group_concat(message_count) AS message_counts FROM requests GROUP BY process_id ORDER BY process_id"
+        ).fetchall()
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["message_counts"], "3,5")
+        self.assertEqual(rows[1]["message_counts"], "7")
+
+    def test_model_double_colon_suffixes_are_normalized(self):
+        tmp, conn, logs = self.make_db_and_logs(
+            [
+                start("2026-05-22T10:00:00Z", "openai/gpt-5.5::medium", 3),
+                usage("2026-05-22T10:00:01Z", "openai/gpt-5.5::medium"),
+                end("2026-05-22T10:00:02Z", "openai/gpt-5.5::medium"),
+                start("2026-05-22T10:00:03Z", "openai/gpt-5.5::custom-routing-tier", 5),
+                usage("2026-05-22T10:00:04Z", "openai/gpt-5.5::custom-routing-tier"),
+                end("2026-05-22T10:00:05Z", "openai/gpt-5.5::custom-routing-tier"),
+            ]
+        )
+        import_logs(conn, logs)
+        models = conn.execute("SELECT DISTINCT model_id, model_name FROM requests").fetchall()
+        process = conn.execute("SELECT request_count, models, model_names FROM processes").fetchone()
+        self.assertEqual([(row["model_id"], row["model_name"]) for row in models], [("openai/gpt-5.5", "GPT-5.5")])
+        self.assertEqual((process["request_count"], process["models"], process["model_names"]), (2, "openai/gpt-5.5", "GPT-5.5"))
+
+    def test_existing_model_suffixes_are_normalized(self):
+        tmp, conn, logs = self.make_db_and_logs(
+            [
+                start("2026-05-22T10:00:00Z", "openai/gpt-5.5", 3),
+                usage("2026-05-22T10:00:01Z", "openai/gpt-5.5"),
+                end("2026-05-22T10:00:02Z", "openai/gpt-5.5"),
+            ]
+        )
+        import_logs(conn, logs)
+        conn.execute("UPDATE requests SET model_id = ?, model_name = ? WHERE id = 1", ("openai/gpt-5.5::legacy-tier", "GPT 5.5 Legacy Tier"))
+        normalize_existing_model_ids(conn)
+        row = conn.execute("SELECT model_id, model_name FROM requests WHERE id = 1").fetchone()
+        self.assertEqual((row["model_id"], row["model_name"]), ("openai/gpt-5.5", "GPT-5.5"))
+
     def test_model_display_names(self):
         self.assertEqual(model_display_name("openai/gpt-5.3-codex"), "GPT-5.3 Codex")
         self.assertEqual(model_display_name("openai/gpt-5.5"), "GPT-5.5")
+        self.assertEqual(model_display_name("openai/gpt-5.5::custom-routing-tier"), "GPT-5.5")
         self.assertEqual(model_display_name("anthropic/claude-opus-4.7"), "Claude Opus 4.7")
         self.assertEqual(model_display_name("provider/example-fast-pro"), "Example Fast Pro")
 

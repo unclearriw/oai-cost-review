@@ -185,12 +185,34 @@ def init_db(conn: sqlite3.Connection) -> None:
     ensure_column(conn, "requests", "session_id", "TEXT")
     ensure_column(conn, "processes", "model_names", "TEXT NOT NULL DEFAULT ''")
     conn.execute("CREATE INDEX IF NOT EXISTS idx_requests_session ON requests(session_id)")
+    normalize_existing_model_ids(conn)
 
 
 def ensure_column(conn: sqlite3.Connection, table: str, column: str, declaration: str) -> None:
     columns = {row["name"] for row in conn.execute(f"PRAGMA table_info({table})")}
     if column not in columns:
         conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {declaration}")
+
+
+def normalize_existing_model_ids(conn: sqlite3.Connection) -> None:
+    rows = conn.execute(
+        """
+        SELECT id, model_id
+        FROM requests
+        WHERE model_id LIKE '%::%'
+        """
+    ).fetchall()
+    for row in rows:
+        model_id = normalize_model_id(row["model_id"])
+        conn.execute(
+            """
+            UPDATE requests
+            SET model_id = ?,
+                model_name = ?
+            WHERE id = ?
+            """,
+            (model_id, model_display_name(model_id), row["id"]),
+        )
 
 
 def read_json_lines(path: Path) -> list[tuple[int, str, dict[str, Any]]]:
@@ -252,7 +274,7 @@ def insert_usage_request(conn: sqlite3.Connection, start: RawEvent | None, usage
     if request_time is None or request_time_unix is None:
         raise ValueError(f"usage event {usage.id} has no timestamp")
 
-    model_id = usage_data.get("modelId") or start_data.get("modelId")
+    model_id = normalize_model_id(usage_data.get("modelId") or start_data.get("modelId"))
     values = {
         "start_event_id": start.id if start else None,
         "usage_event_id": usage.id,
@@ -377,6 +399,7 @@ def rebuild_processes(conn: sqlite3.Connection) -> None:
     conn.execute("UPDATE requests SET process_id = NULL, split_reason = NULL")
 
     active_processes: dict[str, dict[str, Any]] = {}
+    latest_process_by_model: dict[str, str] = {}
     current_process: str | None = None
     process_seq = 0
 
@@ -395,6 +418,10 @@ def rebuild_processes(conn: sqlite3.Connection) -> None:
 
         if current_process and can_continue_process(active_processes[current_process], message_count, model_id):
             process_id = current_process
+        elif model_id and (model_process := latest_process_by_model.get(model_id)) and can_continue_process(
+            active_processes[model_process], message_count, model_id
+        ):
+            process_id = model_process
         elif current_process and message_count < SMALL_MESSAGE_COUNT_RESET_THRESHOLD:
             process_seq += 1
             process_id = f"process_{process_seq:06d}"
@@ -412,6 +439,8 @@ def rebuild_processes(conn: sqlite3.Connection) -> None:
             (process_id, split_reason, row["id"]),
         )
         active_processes[process_id] = {"message_count": message_count, "request_id": row["id"], "model_id": model_id}
+        if model_id:
+            latest_process_by_model[model_id] = process_id
         current_process = process_id
 
     process_rows = conn.execute(
@@ -639,6 +668,7 @@ def find_previous_process(
 
 
 def model_display_name(model_id: str | None) -> str | None:
+    model_id = normalize_model_id(model_id)
     if not model_id:
         return None
     if model_id in MODEL_NAME_OVERRIDES:
@@ -656,6 +686,12 @@ def model_display_name(model_id: str | None) -> str | None:
         else:
             parts.append(part.upper() if len(part) == 1 else part)
     return " ".join(parts)
+
+
+def normalize_model_id(model_id: str | None) -> str | None:
+    if not model_id:
+        return None
+    return model_id.split("::", 1)[0]
 
 
 def unix_to_iso(value: int) -> str:

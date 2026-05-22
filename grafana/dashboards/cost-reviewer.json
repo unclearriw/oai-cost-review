@@ -1,926 +1,1427 @@
 {
-  "annotations": {
-    "list": [
-      {
-        "builtIn": 1,
-        "datasource": {
-          "type": "datasource",
-          "uid": "grafana"
-        },
-        "enable": true,
-        "hide": true,
-        "iconColor": "rgba(0, 211, 255, 1)",
-        "name": "Annotations & Alerts",
-        "type": "dashboard"
-      }
-    ]
-  },
-  "editable": true,
-  "fiscalYearStartMonth": 0,
-  "graphTooltip": 0,
-  "id": null,
-  "links": [],
-  "liveNow": false,
-  "panels": [
-    {
-      "datasource": {
-        "type": "frser-sqlite-datasource",
-        "uid": "oaicopilot-sqlite"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": false
-          },
-          "unit": "currencyUSD",
-          "decimals": 2
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 6,
-        "x": 0,
-        "y": 0
-      },
-      "id": 1,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "11.0.0",
-      "targets": [
-        {
-          "datasource": {
-            "type": "frser-sqlite-datasource",
-            "uid": "oaicopilot-sqlite"
-          },
-          "format": "table",
-          "queryText": "SELECT round(coalesce(sum(cost), 0), 4) AS cost FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000",
-          "refId": "A",
-          "rawQueryText": "SELECT round(coalesce(sum(cost), 0), 4) AS cost FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000",
-          "queryType": "table"
-        }
-      ],
-      "title": "Cost Interval",
-      "type": "stat"
+  "apiVersion": "dashboard.grafana.app/v2",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "oaicopilot-cost-reviewer",
+    "namespace": "default",
+    "uid": "810f1f5c-e251-4dd4-a88c-a68dddb3de1d",
+    "resourceVersion": "1779474557767009",
+    "generation": 19,
+    "creationTimestamp": "2026-05-22T12:27:00Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "4158963445342208"
     },
-    {
-      "datasource": {
-        "type": "frser-sqlite-datasource",
-        "uid": "oaicopilot-sqlite"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "currencyUSD",
-          "decimals": 2
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 6,
-        "x": 6,
-        "y": 0
-      },
-      "id": 2,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "11.0.0",
-      "targets": [
-        {
-          "datasource": {
-            "type": "frser-sqlite-datasource",
-            "uid": "oaicopilot-sqlite"
-          },
-          "format": "table",
-          "queryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_7d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-7 days')",
-          "refId": "A",
-          "rawQueryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_7d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-7 days')",
-          "queryType": "table"
-        }
-      ],
-      "title": "Cost Last 7 Days",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "frser-sqlite-datasource",
-        "uid": "oaicopilot-sqlite"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "currencyUSD",
-          "decimals": 2
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 6,
-        "x": 12,
-        "y": 0
-      },
-      "id": 3,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "11.0.0",
-      "targets": [
-        {
-          "datasource": {
-            "type": "frser-sqlite-datasource",
-            "uid": "oaicopilot-sqlite"
-          },
-          "format": "table",
-          "queryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_30d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-30 days')",
-          "refId": "A",
-          "rawQueryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_30d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-30 days')",
-          "queryType": "table"
-        }
-      ],
-      "title": "Cost Last 30 Days",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "frser-sqlite-datasource",
-        "uid": "oaicopilot-sqlite"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "decimals": 2
-        },
-        "overrides": []
-      },
-      "gridPos": {
-        "h": 4,
-        "w": 6,
-        "x": 18,
-        "y": 0
-      },
-      "id": 4,
-      "options": {
-        "colorMode": "value",
-        "graphMode": "area",
-        "justifyMode": "auto",
-        "orientation": "auto",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showPercentChange": false,
-        "textMode": "auto",
-        "wideLayout": true
-      },
-      "pluginVersion": "11.0.0",
-      "targets": [
-        {
-          "datasource": {
-            "type": "frser-sqlite-datasource",
-            "uid": "oaicopilot-sqlite"
-          },
-          "format": "table",
-          "queryText": "SELECT coalesce(sum(total_tokens), 0) AS tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000",
-          "refId": "A",
-          "rawQueryText": "SELECT coalesce(sum(total_tokens), 0) AS tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000",
-          "queryType": "table"
-        }
-      ],
-      "title": "Tokens Interval",
-      "type": "stat"
-    },
-    {
-      "datasource": {
-        "type": "frser-sqlite-datasource",
-        "uid": "oaicopilot-sqlite"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "cost"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "currencyUSD"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "cost_accumulated"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "currencyUSD"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "total_tokens"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "custom.axisPlacement",
-                "value": "right"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "total_tokens_accumulated"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "custom.axisPlacement",
-                "value": "right"
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 24,
-        "x": 0,
-        "y": 4
-      },
-      "id": 5,
-      "options": {
-        "legend": {
-          "calcs": [
-            "sum"
-          ],
-          "displayMode": "table",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "frser-sqlite-datasource",
-            "uid": "oaicopilot-sqlite"
-          },
-          "format": "time_series",
-          "queryText": "SELECT $__unixEpochGroupSeconds(request_time_unix, 300) AS time, sum(cost) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY 1 ORDER BY 1",
-          "refId": "A",
-          "rawQueryText": "SELECT $__unixEpochGroupSeconds(request_time_unix, 300) AS time, sum(cost) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY 1 ORDER BY 1",
-          "queryType": "table",
-          "timeColumns": [
-            "time"
-          ]
-        }
-      ],
-      "title": "Usage Over Time",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "frser-sqlite-datasource",
-        "uid": "oaicopilot-sqlite"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "axisBorderShow": false,
-            "axisCenteredZero": false,
-            "axisColorMode": "text",
-            "axisLabel": "",
-            "axisPlacement": "auto",
-            "barAlignment": 0,
-            "drawStyle": "line",
-            "fillOpacity": 10,
-            "gradientMode": "none",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "insertNulls": false,
-            "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "pointSize": 5,
-            "scaleDistribution": {
-              "type": "linear"
-            },
-            "showPoints": "never",
-            "spanNulls": false,
-            "stacking": {
-              "group": "A",
-              "mode": "none"
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "cost"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "currencyUSD"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "cost_accumulated"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "currencyUSD"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "total_tokens"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "custom.axisPlacement",
-                "value": "right"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "total_tokens_accumulated"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "custom.axisPlacement",
-                "value": "right"
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 24,
-        "x": 0,
-        "y": 12
-      },
-      "id": 10,
-      "options": {
-        "legend": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "displayMode": "table",
-          "placement": "bottom",
-          "showLegend": true
-        },
-        "tooltip": {
-          "mode": "multi",
-          "sort": "none"
-        }
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "frser-sqlite-datasource",
-            "uid": "oaicopilot-sqlite"
-          },
-          "format": "time_series",
-          "queryText": "WITH buckets AS (SELECT $__unixEpochGroupSeconds(request_time_unix, 300) AS time, sum(cost) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY 1) SELECT time, sum(cost) OVER (ORDER BY time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cost_accumulated, sum(total_tokens) OVER (ORDER BY time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS total_tokens_accumulated FROM buckets ORDER BY time",
-          "queryType": "table",
-          "rawQueryText": "WITH buckets AS (SELECT $__unixEpochGroupSeconds(request_time_unix, 300) AS time, sum(cost) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY 1) SELECT time, sum(cost) OVER (ORDER BY time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cost_accumulated, sum(total_tokens) OVER (ORDER BY time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS total_tokens_accumulated FROM buckets ORDER BY time",
-          "refId": "A",
-          "timeColumns": [
-            "time"
-          ]
-        }
-      ],
-      "title": "Accumulated Usage",
-      "type": "timeseries"
-    },
-    {
-      "datasource": {
-        "type": "frser-sqlite-datasource",
-        "uid": "oaicopilot-sqlite"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            }
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "cost"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "currencyUSD"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "total_tokens"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 20
-      },
-      "id": 6,
-      "options": {
-        "legend": {
-          "displayMode": "list",
-          "placement": "right",
-          "showLegend": true
-        },
-        "orientation": "auto",
-        "showValue": "auto",
-        "stacking": "none",
-        "tooltip": {
-          "mode": "single",
-          "sort": "none"
-        },
-        "xField": "model",
-        "xTickLabelRotation": 0
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "frser-sqlite-datasource",
-            "uid": "oaicopilot-sqlite"
-          },
-          "format": "table",
-          "queryText": "SELECT coalesce(model_name, model_id) AS model, round(sum(cost), 4) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY cost DESC",
-          "refId": "A",
-          "rawQueryText": "SELECT coalesce(model_name, model_id) AS model, round(sum(cost), 4) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY cost DESC",
-          "queryType": "table"
-        }
-      ],
-      "title": "Model Breakdown",
-      "type": "barchart"
-    },
-    {
-      "datasource": {
-        "type": "frser-sqlite-datasource",
-        "uid": "oaicopilot-sqlite"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": false
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "cost"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "currencyUSD"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "total_tokens"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 20
-      },
-      "id": 7,
-      "options": {
-        "cellHeight": "sm",
-        "footer": {
-          "countRows": false,
-          "fields": "",
-          "reducer": [
-            "sum"
-          ],
-          "show": false
-        },
-        "showHeader": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "frser-sqlite-datasource",
-            "uid": "oaicopilot-sqlite"
-          },
-          "format": "table",
-          "queryText": "SELECT coalesce(model_name, model_id) AS model, count(*) AS requests, round(sum(cost), 4) AS cost, CASE WHEN sum(prompt_tokens) >= 1000000 THEN printf('%.2fM', sum(prompt_tokens) / 1000000.0) WHEN sum(prompt_tokens) >= 1000 THEN printf('%.2fK', sum(prompt_tokens) / 1000.0) ELSE printf('%d', sum(prompt_tokens)) END AS prompt_tokens, CASE WHEN sum(completion_tokens) >= 1000000 THEN printf('%.2fM', sum(completion_tokens) / 1000000.0) WHEN sum(completion_tokens) >= 1000 THEN printf('%.2fK', sum(completion_tokens) / 1000.0) ELSE printf('%d', sum(completion_tokens)) END AS completion_tokens, CASE WHEN sum(cached_tokens) >= 1000000 THEN printf('%.2fM', sum(cached_tokens) / 1000000.0) WHEN sum(cached_tokens) >= 1000 THEN printf('%.2fK', sum(cached_tokens) / 1000.0) ELSE printf('%d', sum(cached_tokens)) END AS cached_tokens, CASE WHEN sum(reasoning_tokens) >= 1000000 THEN printf('%.2fM', sum(reasoning_tokens) / 1000000.0) WHEN sum(reasoning_tokens) >= 1000 THEN printf('%.2fK', sum(reasoning_tokens) / 1000.0) ELSE printf('%d', sum(reasoning_tokens)) END AS reasoning_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY sum(cost) DESC",
-          "refId": "A",
-          "rawQueryText": "SELECT coalesce(model_name, model_id) AS model, count(*) AS requests, round(sum(cost), 4) AS cost, CASE WHEN sum(prompt_tokens) >= 1000000 THEN printf('%.2fM', sum(prompt_tokens) / 1000000.0) WHEN sum(prompt_tokens) >= 1000 THEN printf('%.2fK', sum(prompt_tokens) / 1000.0) ELSE printf('%d', sum(prompt_tokens)) END AS prompt_tokens, CASE WHEN sum(completion_tokens) >= 1000000 THEN printf('%.2fM', sum(completion_tokens) / 1000000.0) WHEN sum(completion_tokens) >= 1000 THEN printf('%.2fK', sum(completion_tokens) / 1000.0) ELSE printf('%d', sum(completion_tokens)) END AS completion_tokens, CASE WHEN sum(cached_tokens) >= 1000000 THEN printf('%.2fM', sum(cached_tokens) / 1000000.0) WHEN sum(cached_tokens) >= 1000 THEN printf('%.2fK', sum(cached_tokens) / 1000.0) ELSE printf('%d', sum(cached_tokens)) END AS cached_tokens, CASE WHEN sum(reasoning_tokens) >= 1000000 THEN printf('%.2fM', sum(reasoning_tokens) / 1000000.0) WHEN sum(reasoning_tokens) >= 1000 THEN printf('%.2fK', sum(reasoning_tokens) / 1000.0) ELSE printf('%d', sum(reasoning_tokens)) END AS reasoning_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY sum(cost) DESC",
-          "queryType": "table"
-        }
-      ],
-      "title": "Model Tokens",
-      "type": "table"
-    },
-    {
-      "datasource": {
-        "type": "frser-sqlite-datasource",
-        "uid": "oaicopilot-sqlite"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": false
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "total_cost"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "currencyUSD"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 24,
-        "x": 0,
-        "y": 28
-      },
-      "id": 9,
-      "options": {
-        "cellHeight": "sm",
-        "footer": {
-          "countRows": false,
-          "fields": "",
-          "reducer": [
-            "sum"
-          ],
-          "show": false
-        },
-        "showHeader": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "frser-sqlite-datasource",
-            "uid": "oaicopilot-sqlite"
-          },
-          "format": "table",
-          "queryText": "SELECT id, datetime(started_at_unix, 'unixepoch') AS started_at, datetime(ended_at_unix, 'unixepoch') AS ended_at, printf('%02d:%02d:%02d', duration_seconds / 3600, (duration_seconds % 3600) / 60, duration_seconds % 60) AS duration, request_count, process_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, CASE WHEN prompt_tokens >= 1000000 THEN printf('%.2fM', prompt_tokens / 1000000.0) WHEN prompt_tokens >= 1000 THEN printf('%.2fK', prompt_tokens / 1000.0) ELSE printf('%d', prompt_tokens) END AS prompt_tokens, CASE WHEN completion_tokens >= 1000000 THEN printf('%.2fM', completion_tokens / 1000000.0) WHEN completion_tokens >= 1000 THEN printf('%.2fK', completion_tokens / 1000.0) ELSE printf('%d', completion_tokens) END AS completion_tokens, CASE WHEN cached_tokens >= 1000000 THEN printf('%.2fM', cached_tokens / 1000000.0) WHEN cached_tokens >= 1000 THEN printf('%.2fK', cached_tokens / 1000.0) ELSE printf('%d', cached_tokens) END AS cached_tokens, CASE WHEN reasoning_tokens >= 1000000 THEN printf('%.2fM', reasoning_tokens / 1000000.0) WHEN reasoning_tokens >= 1000 THEN printf('%.2fK', reasoning_tokens / 1000.0) ELSE printf('%d', reasoning_tokens) END AS reasoning_tokens FROM sessions WHERE ended_at_unix >= $__from / 1000 AND started_at_unix <= $__to / 1000 ORDER BY ended_at_unix DESC LIMIT 100",
-          "queryType": "table",
-          "rawQueryText": "SELECT id, datetime(started_at_unix, 'unixepoch') AS started_at, datetime(ended_at_unix, 'unixepoch') AS ended_at, printf('%02d:%02d:%02d', duration_seconds / 3600, (duration_seconds % 3600) / 60, duration_seconds % 60) AS duration, request_count, process_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, CASE WHEN prompt_tokens >= 1000000 THEN printf('%.2fM', prompt_tokens / 1000000.0) WHEN prompt_tokens >= 1000 THEN printf('%.2fK', prompt_tokens / 1000.0) ELSE printf('%d', prompt_tokens) END AS prompt_tokens, CASE WHEN completion_tokens >= 1000000 THEN printf('%.2fM', completion_tokens / 1000000.0) WHEN completion_tokens >= 1000 THEN printf('%.2fK', completion_tokens / 1000.0) ELSE printf('%d', completion_tokens) END AS completion_tokens, CASE WHEN cached_tokens >= 1000000 THEN printf('%.2fM', cached_tokens / 1000000.0) WHEN cached_tokens >= 1000 THEN printf('%.2fK', cached_tokens / 1000.0) ELSE printf('%d', cached_tokens) END AS cached_tokens, CASE WHEN reasoning_tokens >= 1000000 THEN printf('%.2fM', reasoning_tokens / 1000000.0) WHEN reasoning_tokens >= 1000 THEN printf('%.2fK', reasoning_tokens / 1000.0) ELSE printf('%d', reasoning_tokens) END AS reasoning_tokens FROM sessions WHERE ended_at_unix >= $__from / 1000 AND started_at_unix <= $__to / 1000 ORDER BY ended_at_unix DESC LIMIT 100",
-          "refId": "A"
-        }
-      ],
-      "title": "Sessions",
-      "type": "table"
-    },
-    {
-      "datasource": {
-        "type": "frser-sqlite-datasource",
-        "uid": "oaicopilot-sqlite"
-      },
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": false
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "total_cost"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "currencyUSD"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "prompt_tokens"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "completion_tokens"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "cached_tokens"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "reasoning_tokens"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              }
-            ]
-          }
-        ]
-      },
-      "gridPos": {
-        "h": 10,
-        "w": 24,
-        "x": 0,
-        "y": 36
-      },
-      "id": 8,
-      "options": {
-        "cellHeight": "sm",
-        "footer": {
-          "countRows": false,
-          "fields": "",
-          "reducer": [
-            "sum"
-          ],
-          "show": false
-        },
-        "showHeader": true
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "frser-sqlite-datasource",
-            "uid": "oaicopilot-sqlite"
-          },
-          "format": "table",
-          "queryText": "SELECT id, request_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, prompt_tokens, completion_tokens, cached_tokens, reasoning_tokens, duration_ms, split_reason FROM processes WHERE last_request_time_unix >= $__from / 1000 AND first_request_time_unix <= $__to / 1000 ORDER BY last_request_time_unix DESC LIMIT 200",
-          "refId": "A",
-          "rawQueryText": "SELECT id, request_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, prompt_tokens, completion_tokens, cached_tokens, reasoning_tokens, duration_ms, split_reason FROM processes WHERE last_request_time_unix >= $__from / 1000 AND first_request_time_unix <= $__to / 1000 ORDER BY last_request_time_unix DESC LIMIT 200",
-          "queryType": "table"
-        }
-      ],
-      "title": "Processes",
-      "type": "table"
+    "annotations": {
+      "grafana.app/createdBy": "access-policy:service",
+      "grafana.app/folder": "bfmtxcy4dlvk0b",
+      "grafana.app/managedBy": "classic-file-provisioning",
+      "grafana.app/managerAllowsEdits": "true",
+      "grafana.app/managerId": "OAI Copilot Cost Reviewer",
+      "grafana.app/saved-from-ui": "Grafana v13.0.1+security-01 (9bbe672d)",
+      "grafana.app/sourceChecksum": "dec4351301d35edb627e2de55784aeec",
+      "grafana.app/sourcePath": "/var/lib/grafana/dashboards/cost-reviewer.json",
+      "grafana.app/sourceTimestamp": "1779473776000",
+      "grafana.app/updatedBy": "anonymous:0",
+      "grafana.app/updatedTimestamp": "2026-05-22T18:29:17Z",
+      "grafana.app/folderTitle": "Cost Reviewer",
+      "grafana.app/folderUrl": "/dashboards/f/bfmtxcy4dlvk0b/cost-reviewer"
     }
-  ],
-  "refresh": "30s",
-  "schemaVersion": 39,
-  "tags": [
-    "oaicopilot",
-    "cost"
-  ],
-  "templating": {
-    "list": []
   },
-  "time": {
-    "from": "now-24h",
-    "to": "now"
-  },
-  "timepicker": {},
-  "timezone": "browser",
-  "title": "OAI Copilot Cost Reviewer",
-  "uid": "oaicopilot-cost-reviewer",
-  "version": 1,
-  "weekStart": ""
+  "spec": {
+    "annotations": [
+      {
+        "kind": "AnnotationQuery",
+        "spec": {
+          "query": {
+            "kind": "DataQuery",
+            "group": "grafana",
+            "version": "v0",
+            "datasource": {
+              "name": "grafana"
+            },
+            "spec": {}
+          },
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
+          "builtIn": true
+        }
+      }
+    ],
+    "cursorSync": "Off",
+    "editable": true,
+    "elements": {
+      "panel-1": {
+        "kind": "Panel",
+        "spec": {
+          "id": 1,
+          "title": "Cost Interval",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "oaicopilot-sqlite"
+                      },
+                      "spec": {
+                        "format": "table",
+                        "queryText": "SELECT round(coalesce(sum(cost), 0), 4) AS cost FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000",
+                        "queryType": "table",
+                        "rawQueryText": "SELECT round(coalesce(sum(cost), 0), 4) AS cost FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "currencyUSD",
+                  "decimals": 2,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-10": {
+        "kind": "Panel",
+        "spec": {
+          "id": 10,
+          "title": "Accumulated Usage",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "oaicopilot-sqlite"
+                      },
+                      "spec": {
+                        "format": "time_series",
+                        "queryText": "WITH buckets AS (SELECT $__unixEpochGroupSeconds(request_time_unix, 300) AS time, sum(cost) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= 1779388117130 / 1000 AND request_time_unix <= 1779474517130 / 1000 GROUP BY 1) SELECT time, sum(cost) OVER (ORDER BY time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cost_accumulated, sum(total_tokens) OVER (ORDER BY time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS total_tokens_accumulated FROM buckets ORDER BY time",
+                        "queryType": "table",
+                        "rawQueryText": "WITH buckets AS (SELECT $__unixEpochGroupSeconds(request_time_unix, 300) AS time, sum(cost) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY 1) SELECT time, sum(cost) OVER (ORDER BY time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cost_accumulated, sum(total_tokens) OVER (ORDER BY time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS total_tokens_accumulated FROM buckets ORDER BY time",
+                        "timeColumns": [
+                          "time"
+                        ]
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "timeseries",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
+                "legend": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "displayMode": "table",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "multi",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 10,
+                    "gradientMode": "none",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "linear",
+                    "lineWidth": 1,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "never",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "cost"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "currencyUSD"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "cost_accumulated"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "currencyUSD"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "total_tokens"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "short"
+                      },
+                      {
+                        "id": "custom.axisPlacement",
+                        "value": "right"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "total_tokens_accumulated"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "short"
+                      },
+                      {
+                        "id": "custom.axisPlacement",
+                        "value": "right"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "id": 2,
+          "title": "Cost Last 7 Days",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "oaicopilot-sqlite"
+                      },
+                      "spec": {
+                        "format": "table",
+                        "queryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_7d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-7 days')",
+                        "queryType": "table",
+                        "rawQueryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_7d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-7 days')"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "currencyUSD",
+                  "decimals": 2,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-3": {
+        "kind": "Panel",
+        "spec": {
+          "id": 3,
+          "title": "Cost Last 30 Days",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "oaicopilot-sqlite"
+                      },
+                      "spec": {
+                        "format": "table",
+                        "queryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_30d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-30 days')",
+                        "queryType": "table",
+                        "rawQueryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_30d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-30 days')"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "currencyUSD",
+                  "decimals": 2,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-4": {
+        "kind": "Panel",
+        "spec": {
+          "id": 4,
+          "title": "Tokens Interval",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "oaicopilot-sqlite"
+                      },
+                      "spec": {
+                        "format": "table",
+                        "queryText": "SELECT coalesce(sum(total_tokens), 0) AS tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000",
+                        "queryType": "table",
+                        "rawQueryText": "SELECT coalesce(sum(total_tokens), 0) AS tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "stat",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "colorMode": "value",
+                "graphMode": "area",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "unit": "short",
+                  "decimals": 2,
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              }
+            }
+          }
+        }
+      },
+      "panel-5": {
+        "kind": "Panel",
+        "spec": {
+          "id": 5,
+          "title": "Usage Over Time",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "oaicopilot-sqlite"
+                      },
+                      "spec": {
+                        "format": "time_series",
+                        "queryText": "SELECT $__unixEpochGroupSeconds(request_time_unix, 300) AS time, sum(cost) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY 1 ORDER BY 1",
+                        "queryType": "table",
+                        "rawQueryText": "SELECT $__unixEpochGroupSeconds(request_time_unix, 300) AS time, sum(cost) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY 1 ORDER BY 1",
+                        "timeColumns": [
+                          "time"
+                        ]
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "timeseries",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "annotations": {
+                  "clustering": -1,
+                  "multiLane": false
+                },
+                "legend": {
+                  "calcs": [
+                    "sum"
+                  ],
+                  "displayMode": "table",
+                  "placement": "bottom",
+                  "showLegend": true
+                },
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "multi",
+                  "sort": "none"
+                }
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "barAlignment": 0,
+                    "barWidthFactor": 0.6,
+                    "drawStyle": "line",
+                    "fillOpacity": 10,
+                    "gradientMode": "none",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "insertNulls": false,
+                    "lineInterpolation": "linear",
+                    "lineWidth": 1,
+                    "pointSize": 5,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "showPoints": "never",
+                    "showValues": false,
+                    "spanNulls": false,
+                    "stacking": {
+                      "group": "A",
+                      "mode": "none"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "cost"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "currencyUSD"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "cost_accumulated"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "currencyUSD"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "total_tokens"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "short"
+                      },
+                      {
+                        "id": "custom.axisPlacement",
+                        "value": "right"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "total_tokens_accumulated"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "short"
+                      },
+                      {
+                        "id": "custom.axisPlacement",
+                        "value": "right"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-6": {
+        "kind": "Panel",
+        "spec": {
+          "id": 6,
+          "title": "Model Breakdown",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "oaicopilot-sqlite"
+                      },
+                      "spec": {
+                        "format": "table",
+                        "queryText": "SELECT coalesce(model_name, model_id) AS model, round(sum(cost), 4) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY cost DESC",
+                        "queryType": "table",
+                        "rawQueryText": "SELECT coalesce(model_name, model_id) AS model, round(sum(cost), 4) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY cost DESC"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "barchart",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "barRadius": 0,
+                "barWidth": 0.97,
+                "fullHighlight": false,
+                "groupWidth": 0.7,
+                "legend": {
+                  "calcs": [],
+                  "displayMode": "list",
+                  "placement": "right",
+                  "showLegend": true
+                },
+                "orientation": "auto",
+                "showValue": "auto",
+                "stacking": "none",
+                "tooltip": {
+                  "hideZeros": false,
+                  "mode": "single",
+                  "sort": "none"
+                },
+                "xField": "model",
+                "xTickLabelRotation": 0,
+                "xTickLabelSpacing": 0
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "color": {
+                    "mode": "palette-classic"
+                  },
+                  "custom": {
+                    "axisBorderShow": false,
+                    "axisCenteredZero": false,
+                    "axisColorMode": "text",
+                    "axisLabel": "",
+                    "axisPlacement": "auto",
+                    "fillOpacity": 80,
+                    "gradientMode": "none",
+                    "hideFrom": {
+                      "legend": false,
+                      "tooltip": false,
+                      "viz": false
+                    },
+                    "lineWidth": 1,
+                    "scaleDistribution": {
+                      "type": "linear"
+                    },
+                    "thresholdsStyle": {
+                      "mode": "off"
+                    }
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "cost"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "currencyUSD"
+                      },
+                      {
+                        "id": "decimals",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "total_tokens"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "short"
+                      },
+                      {
+                        "id": "decimals",
+                        "value": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-7": {
+        "kind": "Panel",
+        "spec": {
+          "id": 7,
+          "title": "Model Tokens",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "oaicopilot-sqlite"
+                      },
+                      "spec": {
+                        "format": "table",
+                        "queryText": "SELECT coalesce(model_name, model_id) AS model, count(*) AS requests, round(sum(cost), 4) AS cost, CASE WHEN sum(prompt_tokens) >= 1000000 THEN printf('%.2fM', sum(prompt_tokens) / 1000000.0) WHEN sum(prompt_tokens) >= 1000 THEN printf('%.2fK', sum(prompt_tokens) / 1000.0) ELSE printf('%d', sum(prompt_tokens)) END AS prompt_tokens, CASE WHEN sum(completion_tokens) >= 1000000 THEN printf('%.2fM', sum(completion_tokens) / 1000000.0) WHEN sum(completion_tokens) >= 1000 THEN printf('%.2fK', sum(completion_tokens) / 1000.0) ELSE printf('%d', sum(completion_tokens)) END AS completion_tokens, CASE WHEN sum(cached_tokens) >= 1000000 THEN printf('%.2fM', sum(cached_tokens) / 1000000.0) WHEN sum(cached_tokens) >= 1000 THEN printf('%.2fK', sum(cached_tokens) / 1000.0) ELSE printf('%d', sum(cached_tokens)) END AS cached_tokens, CASE WHEN sum(reasoning_tokens) >= 1000000 THEN printf('%.2fM', sum(reasoning_tokens) / 1000000.0) WHEN sum(reasoning_tokens) >= 1000 THEN printf('%.2fK', sum(reasoning_tokens) / 1000.0) ELSE printf('%d', sum(reasoning_tokens)) END AS reasoning_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY sum(cost) DESC",
+                        "queryType": "table",
+                        "rawQueryText": "SELECT coalesce(model_name, model_id) AS model, count(*) AS requests, round(sum(cost), 4) AS cost, CASE WHEN sum(prompt_tokens) >= 1000000 THEN printf('%.2fM', sum(prompt_tokens) / 1000000.0) WHEN sum(prompt_tokens) >= 1000 THEN printf('%.2fK', sum(prompt_tokens) / 1000.0) ELSE printf('%d', sum(prompt_tokens)) END AS prompt_tokens, CASE WHEN sum(completion_tokens) >= 1000000 THEN printf('%.2fM', sum(completion_tokens) / 1000000.0) WHEN sum(completion_tokens) >= 1000 THEN printf('%.2fK', sum(completion_tokens) / 1000.0) ELSE printf('%d', sum(completion_tokens)) END AS completion_tokens, CASE WHEN sum(cached_tokens) >= 1000000 THEN printf('%.2fM', sum(cached_tokens) / 1000000.0) WHEN sum(cached_tokens) >= 1000 THEN printf('%.2fK', sum(cached_tokens) / 1000.0) ELSE printf('%d', sum(cached_tokens)) END AS cached_tokens, CASE WHEN sum(reasoning_tokens) >= 1000000 THEN printf('%.2fM', sum(reasoning_tokens) / 1000000.0) WHEN sum(reasoning_tokens) >= 1000 THEN printf('%.2fK', sum(reasoning_tokens) / 1000.0) ELSE printf('%d', sum(reasoning_tokens)) END AS reasoning_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY sum(cost) DESC"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "custom": {
+                    "align": "auto",
+                    "cellOptions": {
+                      "type": "auto"
+                    },
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "cost"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "currencyUSD"
+                      },
+                      {
+                        "id": "decimals",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "total_tokens"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "short"
+                      },
+                      {
+                        "id": "decimals",
+                        "value": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-8": {
+        "kind": "Panel",
+        "spec": {
+          "id": 8,
+          "title": "Processes",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "oaicopilot-sqlite"
+                      },
+                      "spec": {
+                        "format": "table",
+                        "queryText": "SELECT id, request_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, prompt_tokens, completion_tokens, cached_tokens, reasoning_tokens, duration_ms, split_reason FROM processes WHERE last_request_time_unix >= $__from / 1000 AND first_request_time_unix <= $__to / 1000 ORDER BY last_request_time_unix DESC LIMIT 200",
+                        "queryType": "table",
+                        "rawQueryText": "SELECT id, request_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, prompt_tokens, completion_tokens, cached_tokens, reasoning_tokens, duration_ms, split_reason FROM processes WHERE last_request_time_unix >= $__from / 1000 AND first_request_time_unix <= $__to / 1000 ORDER BY last_request_time_unix DESC LIMIT 200"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "custom": {
+                    "align": "auto",
+                    "cellOptions": {
+                      "type": "auto"
+                    },
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "total_cost"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "currencyUSD"
+                      },
+                      {
+                        "id": "decimals",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "prompt_tokens"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "short"
+                      },
+                      {
+                        "id": "decimals",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "completion_tokens"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "short"
+                      },
+                      {
+                        "id": "decimals",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "cached_tokens"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "short"
+                      },
+                      {
+                        "id": "decimals",
+                        "value": 2
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "reasoning_tokens"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "short"
+                      },
+                      {
+                        "id": "decimals",
+                        "value": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "panel-9": {
+        "kind": "Panel",
+        "spec": {
+          "id": 9,
+          "title": "Sessions",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "query": {
+                      "kind": "DataQuery",
+                      "group": "frser-sqlite-datasource",
+                      "version": "v0",
+                      "datasource": {
+                        "name": "oaicopilot-sqlite"
+                      },
+                      "spec": {
+                        "format": "table",
+                        "queryText": "SELECT id, datetime(started_at_unix, 'unixepoch') AS started_at, datetime(ended_at_unix, 'unixepoch') AS ended_at, printf('%02d:%02d:%02d', duration_seconds / 3600, (duration_seconds % 3600) / 60, duration_seconds % 60) AS duration, request_count, process_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, CASE WHEN prompt_tokens >= 1000000 THEN printf('%.2fM', prompt_tokens / 1000000.0) WHEN prompt_tokens >= 1000 THEN printf('%.2fK', prompt_tokens / 1000.0) ELSE printf('%d', prompt_tokens) END AS prompt_tokens, CASE WHEN completion_tokens >= 1000000 THEN printf('%.2fM', completion_tokens / 1000000.0) WHEN completion_tokens >= 1000 THEN printf('%.2fK', completion_tokens / 1000.0) ELSE printf('%d', completion_tokens) END AS completion_tokens, CASE WHEN cached_tokens >= 1000000 THEN printf('%.2fM', cached_tokens / 1000000.0) WHEN cached_tokens >= 1000 THEN printf('%.2fK', cached_tokens / 1000.0) ELSE printf('%d', cached_tokens) END AS cached_tokens, CASE WHEN reasoning_tokens >= 1000000 THEN printf('%.2fM', reasoning_tokens / 1000000.0) WHEN reasoning_tokens >= 1000 THEN printf('%.2fK', reasoning_tokens / 1000.0) ELSE printf('%d', reasoning_tokens) END AS reasoning_tokens FROM sessions WHERE ended_at_unix >= $__from / 1000 AND started_at_unix <= $__to / 1000 ORDER BY ended_at_unix DESC LIMIT 100",
+                        "queryType": "table",
+                        "rawQueryText": "SELECT id, datetime(started_at_unix, 'unixepoch') AS started_at, datetime(ended_at_unix, 'unixepoch') AS ended_at, printf('%02d:%02d:%02d', duration_seconds / 3600, (duration_seconds % 3600) / 60, duration_seconds % 60) AS duration, request_count, process_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, CASE WHEN prompt_tokens >= 1000000 THEN printf('%.2fM', prompt_tokens / 1000000.0) WHEN prompt_tokens >= 1000 THEN printf('%.2fK', prompt_tokens / 1000.0) ELSE printf('%d', prompt_tokens) END AS prompt_tokens, CASE WHEN completion_tokens >= 1000000 THEN printf('%.2fM', completion_tokens / 1000000.0) WHEN completion_tokens >= 1000 THEN printf('%.2fK', completion_tokens / 1000.0) ELSE printf('%d', completion_tokens) END AS completion_tokens, CASE WHEN cached_tokens >= 1000000 THEN printf('%.2fM', cached_tokens / 1000000.0) WHEN cached_tokens >= 1000 THEN printf('%.2fK', cached_tokens / 1000.0) ELSE printf('%d', cached_tokens) END AS cached_tokens, CASE WHEN reasoning_tokens >= 1000000 THEN printf('%.2fM', reasoning_tokens / 1000000.0) WHEN reasoning_tokens >= 1000 THEN printf('%.2fK', reasoning_tokens / 1000.0) ELSE printf('%d', reasoning_tokens) END AS reasoning_tokens FROM sessions WHERE ended_at_unix >= $__from / 1000 AND started_at_unix <= $__to / 1000 ORDER BY ended_at_unix DESC LIMIT 100"
+                      }
+                    },
+                    "refId": "A",
+                    "hidden": false
+                  }
+                }
+              ],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "table",
+            "version": "13.0.1+security-01",
+            "spec": {
+              "options": {
+                "cellHeight": "sm",
+                "showHeader": true
+              },
+              "fieldConfig": {
+                "defaults": {
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 80,
+                        "color": "red"
+                      }
+                    ]
+                  },
+                  "custom": {
+                    "align": "auto",
+                    "cellOptions": {
+                      "type": "auto"
+                    },
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false
+                  }
+                },
+                "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "total_cost"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "currencyUSD"
+                      },
+                      {
+                        "id": "decimals",
+                        "value": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "kind": "GridLayout",
+      "spec": {
+        "items": [
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 0,
+              "width": 6,
+              "height": 4,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-1"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 6,
+              "y": 0,
+              "width": 6,
+              "height": 4,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-2"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 12,
+              "y": 0,
+              "width": 6,
+              "height": 4,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-3"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 18,
+              "y": 0,
+              "width": 6,
+              "height": 4,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-4"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 4,
+              "width": 12,
+              "height": 8,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-6"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 12,
+              "y": 4,
+              "width": 12,
+              "height": 8,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-7"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 12,
+              "width": 24,
+              "height": 8,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-10"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 20,
+              "width": 24,
+              "height": 8,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-9"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 28,
+              "width": 24,
+              "height": 8,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-5"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 36,
+              "width": 24,
+              "height": 10,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-8"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "links": [],
+    "liveNow": false,
+    "preload": false,
+    "tags": [
+      "oaicopilot",
+      "cost"
+    ],
+    "timeSettings": {
+      "timezone": "browser",
+      "from": "now-24h",
+      "to": "now",
+      "autoRefresh": "30s",
+      "autoRefreshIntervals": [
+        "5s",
+        "10s",
+        "30s",
+        "1m",
+        "5m",
+        "15m",
+        "30m",
+        "1h",
+        "2h",
+        "1d"
+      ],
+      "hideTimepicker": false,
+      "fiscalYearStartMonth": 0
+    },
+    "title": "OAI Copilot Cost Reviewer",
+    "variables": []
+  }
 }

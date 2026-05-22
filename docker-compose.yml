@@ -6,7 +6,7 @@ services:
     volumes:
       - ${OAICOPILOT_LOGS:-${USERPROFILE}/.copilot/oaicopilot/logs}:/logs:ro
       - ./data:/data
-    command: ["--logs-dir", "/logs", "--db", "/data/usage.sqlite", "--once"]
+    command: ["--logs-dir", "/logs", "--db", "/data/usage.sqlite", "--watch", "${INGEST_WATCH_SECONDS:-30}"]
 
   grafana:
     image: grafana/grafana-oss:latest
@@ -23,4 +23,4 @@ services:
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
     depends_on:
       ingest:
-        condition: service_completed_successfully
+        condition: service_started
