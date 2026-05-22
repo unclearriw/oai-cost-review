@@ -3,29 +3,10 @@
   "kind": "Dashboard",
   "metadata": {
     "name": "oaicopilot-cost-reviewer",
-    "namespace": "default",
-    "uid": "810f1f5c-e251-4dd4-a88c-a68dddb3de1d",
-    "resourceVersion": "1779474557767009",
-    "generation": 19,
-    "creationTimestamp": "2026-05-22T12:27:00Z",
-    "labels": {
-      "grafana.app/deprecatedInternalID": "4158963445342208"
-    },
-    "annotations": {
-      "grafana.app/createdBy": "access-policy:service",
-      "grafana.app/folder": "bfmtxcy4dlvk0b",
-      "grafana.app/managedBy": "classic-file-provisioning",
-      "grafana.app/managerAllowsEdits": "true",
-      "grafana.app/managerId": "OAI Copilot Cost Reviewer",
-      "grafana.app/saved-from-ui": "Grafana v13.0.1+security-01 (9bbe672d)",
-      "grafana.app/sourceChecksum": "dec4351301d35edb627e2de55784aeec",
-      "grafana.app/sourcePath": "/var/lib/grafana/dashboards/cost-reviewer.json",
-      "grafana.app/sourceTimestamp": "1779473776000",
-      "grafana.app/updatedBy": "anonymous:0",
-      "grafana.app/updatedTimestamp": "2026-05-22T18:29:17Z",
-      "grafana.app/folderTitle": "Cost Reviewer",
-      "grafana.app/folderUrl": "/dashboards/f/bfmtxcy4dlvk0b/cost-reviewer"
-    }
+    "generation": 3,
+    "creationTimestamp": "2026-05-22T18:56:24Z",
+    "labels": {},
+    "annotations": {}
   },
   "spec": {
     "annotations": [
@@ -36,10 +17,10 @@
             "kind": "DataQuery",
             "group": "grafana",
             "version": "v0",
-            "datasource": {
-              "name": "grafana"
-            },
-            "spec": {}
+            "spec": {},
+            "labels": {
+              "grafana.app/export-label": "grafana-1"
+            }
           },
           "enable": true,
           "hide": true,
@@ -70,14 +51,14 @@
                       "kind": "DataQuery",
                       "group": "frser-sqlite-datasource",
                       "version": "v0",
-                      "datasource": {
-                        "name": "oaicopilot-sqlite"
-                      },
                       "spec": {
                         "format": "table",
                         "queryText": "SELECT round(coalesce(sum(cost), 0), 4) AS cost FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000",
                         "queryType": "table",
                         "rawQueryText": "SELECT round(coalesce(sum(cost), 0), 4) AS cost FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "frser-sqlite-datasource-1"
                       }
                     },
                     "refId": "A",
@@ -156,9 +137,6 @@
                       "kind": "DataQuery",
                       "group": "frser-sqlite-datasource",
                       "version": "v0",
-                      "datasource": {
-                        "name": "oaicopilot-sqlite"
-                      },
                       "spec": {
                         "format": "time_series",
                         "queryText": "WITH buckets AS (SELECT $__unixEpochGroupSeconds(request_time_unix, 300) AS time, sum(cost) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= 1779388117130 / 1000 AND request_time_unix <= 1779474517130 / 1000 GROUP BY 1) SELECT time, sum(cost) OVER (ORDER BY time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cost_accumulated, sum(total_tokens) OVER (ORDER BY time ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS total_tokens_accumulated FROM buckets ORDER BY time",
@@ -167,6 +145,9 @@
                         "timeColumns": [
                           "time"
                         ]
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "frser-sqlite-datasource-1"
                       }
                     },
                     "refId": "A",
@@ -336,14 +317,14 @@
                       "kind": "DataQuery",
                       "group": "frser-sqlite-datasource",
                       "version": "v0",
-                      "datasource": {
-                        "name": "oaicopilot-sqlite"
-                      },
                       "spec": {
                         "format": "table",
                         "queryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_7d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-7 days')",
                         "queryType": "table",
                         "rawQueryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_7d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-7 days')"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "frser-sqlite-datasource-1"
                       }
                     },
                     "refId": "A",
@@ -419,14 +400,14 @@
                       "kind": "DataQuery",
                       "group": "frser-sqlite-datasource",
                       "version": "v0",
-                      "datasource": {
-                        "name": "oaicopilot-sqlite"
-                      },
                       "spec": {
                         "format": "table",
                         "queryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_30d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-30 days')",
                         "queryType": "table",
                         "rawQueryText": "SELECT round(coalesce(sum(cost), 0), 4) AS last_30d_cost FROM requests WHERE request_time_unix >= strftime('%s', 'now', '-30 days')"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "frser-sqlite-datasource-1"
                       }
                     },
                     "refId": "A",
@@ -502,14 +483,14 @@
                       "kind": "DataQuery",
                       "group": "frser-sqlite-datasource",
                       "version": "v0",
-                      "datasource": {
-                        "name": "oaicopilot-sqlite"
-                      },
                       "spec": {
                         "format": "table",
                         "queryText": "SELECT coalesce(sum(total_tokens), 0) AS tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000",
                         "queryType": "table",
                         "rawQueryText": "SELECT coalesce(sum(total_tokens), 0) AS tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "frser-sqlite-datasource-1"
                       }
                     },
                     "refId": "A",
@@ -585,9 +566,6 @@
                       "kind": "DataQuery",
                       "group": "frser-sqlite-datasource",
                       "version": "v0",
-                      "datasource": {
-                        "name": "oaicopilot-sqlite"
-                      },
                       "spec": {
                         "format": "time_series",
                         "queryText": "SELECT $__unixEpochGroupSeconds(request_time_unix, 300) AS time, sum(cost) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY 1 ORDER BY 1",
@@ -596,6 +574,9 @@
                         "timeColumns": [
                           "time"
                         ]
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "frser-sqlite-datasource-1"
                       }
                     },
                     "refId": "A",
@@ -765,14 +746,14 @@
                       "kind": "DataQuery",
                       "group": "frser-sqlite-datasource",
                       "version": "v0",
-                      "datasource": {
-                        "name": "oaicopilot-sqlite"
-                      },
                       "spec": {
                         "format": "table",
                         "queryText": "SELECT coalesce(model_name, model_id) AS model, round(sum(cost), 4) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY cost DESC",
                         "queryType": "table",
                         "rawQueryText": "SELECT coalesce(model_name, model_id) AS model, round(sum(cost), 4) AS cost, sum(total_tokens) AS total_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY cost DESC"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "frser-sqlite-datasource-1"
                       }
                     },
                     "refId": "A",
@@ -909,14 +890,14 @@
                       "kind": "DataQuery",
                       "group": "frser-sqlite-datasource",
                       "version": "v0",
-                      "datasource": {
-                        "name": "oaicopilot-sqlite"
-                      },
                       "spec": {
                         "format": "table",
                         "queryText": "SELECT coalesce(model_name, model_id) AS model, count(*) AS requests, round(sum(cost), 4) AS cost, CASE WHEN sum(prompt_tokens) >= 1000000 THEN printf('%.2fM', sum(prompt_tokens) / 1000000.0) WHEN sum(prompt_tokens) >= 1000 THEN printf('%.2fK', sum(prompt_tokens) / 1000.0) ELSE printf('%d', sum(prompt_tokens)) END AS prompt_tokens, CASE WHEN sum(completion_tokens) >= 1000000 THEN printf('%.2fM', sum(completion_tokens) / 1000000.0) WHEN sum(completion_tokens) >= 1000 THEN printf('%.2fK', sum(completion_tokens) / 1000.0) ELSE printf('%d', sum(completion_tokens)) END AS completion_tokens, CASE WHEN sum(cached_tokens) >= 1000000 THEN printf('%.2fM', sum(cached_tokens) / 1000000.0) WHEN sum(cached_tokens) >= 1000 THEN printf('%.2fK', sum(cached_tokens) / 1000.0) ELSE printf('%d', sum(cached_tokens)) END AS cached_tokens, CASE WHEN sum(reasoning_tokens) >= 1000000 THEN printf('%.2fM', sum(reasoning_tokens) / 1000000.0) WHEN sum(reasoning_tokens) >= 1000 THEN printf('%.2fK', sum(reasoning_tokens) / 1000.0) ELSE printf('%d', sum(reasoning_tokens)) END AS reasoning_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY sum(cost) DESC",
                         "queryType": "table",
                         "rawQueryText": "SELECT coalesce(model_name, model_id) AS model, count(*) AS requests, round(sum(cost), 4) AS cost, CASE WHEN sum(prompt_tokens) >= 1000000 THEN printf('%.2fM', sum(prompt_tokens) / 1000000.0) WHEN sum(prompt_tokens) >= 1000 THEN printf('%.2fK', sum(prompt_tokens) / 1000.0) ELSE printf('%d', sum(prompt_tokens)) END AS prompt_tokens, CASE WHEN sum(completion_tokens) >= 1000000 THEN printf('%.2fM', sum(completion_tokens) / 1000000.0) WHEN sum(completion_tokens) >= 1000 THEN printf('%.2fK', sum(completion_tokens) / 1000.0) ELSE printf('%d', sum(completion_tokens)) END AS completion_tokens, CASE WHEN sum(cached_tokens) >= 1000000 THEN printf('%.2fM', sum(cached_tokens) / 1000000.0) WHEN sum(cached_tokens) >= 1000 THEN printf('%.2fK', sum(cached_tokens) / 1000.0) ELSE printf('%d', sum(cached_tokens)) END AS cached_tokens, CASE WHEN sum(reasoning_tokens) >= 1000000 THEN printf('%.2fM', sum(reasoning_tokens) / 1000000.0) WHEN sum(reasoning_tokens) >= 1000 THEN printf('%.2fK', sum(reasoning_tokens) / 1000.0) ELSE printf('%d', sum(reasoning_tokens)) END AS reasoning_tokens FROM requests WHERE request_time_unix >= $__from / 1000 AND request_time_unix <= $__to / 1000 GROUP BY model ORDER BY sum(cost) DESC"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "frser-sqlite-datasource-1"
                       }
                     },
                     "refId": "A",
@@ -1020,14 +1001,14 @@
                       "kind": "DataQuery",
                       "group": "frser-sqlite-datasource",
                       "version": "v0",
-                      "datasource": {
-                        "name": "oaicopilot-sqlite"
-                      },
                       "spec": {
                         "format": "table",
-                        "queryText": "SELECT id, request_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, prompt_tokens, completion_tokens, cached_tokens, reasoning_tokens, duration_ms, split_reason FROM processes WHERE last_request_time_unix >= $__from / 1000 AND first_request_time_unix <= $__to / 1000 ORDER BY last_request_time_unix DESC LIMIT 200",
+                        "queryText": "SELECT id, request_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, prompt_tokens, completion_tokens, cached_tokens, reasoning_tokens, printf('%02d:%02d:%02d', duration_ms / 3600000, (duration_ms / 60000) % 60, (duration_ms / 1000) % 60) AS duration, split_reason FROM processes WHERE last_request_time_unix >= $__from / 1000 AND first_request_time_unix <= $__to / 1000 ORDER BY last_request_time_unix DESC LIMIT 200",
                         "queryType": "table",
-                        "rawQueryText": "SELECT id, request_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, prompt_tokens, completion_tokens, cached_tokens, reasoning_tokens, duration_ms, split_reason FROM processes WHERE last_request_time_unix >= $__from / 1000 AND first_request_time_unix <= $__to / 1000 ORDER BY last_request_time_unix DESC LIMIT 200"
+                        "rawQueryText": "SELECT id, request_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, prompt_tokens, completion_tokens, cached_tokens, reasoning_tokens, printf('%02d:%02d:%02d', duration_ms / 3600000, (duration_ms / 60000) % 60, (duration_ms / 1000) % 60) AS duration, split_reason FROM processes WHERE last_request_time_unix >= $__from / 1000 AND first_request_time_unix <= $__to / 1000 ORDER BY last_request_time_unix DESC LIMIT 200"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "frser-sqlite-datasource-1"
                       }
                     },
                     "refId": "A",
@@ -1179,14 +1160,14 @@
                       "kind": "DataQuery",
                       "group": "frser-sqlite-datasource",
                       "version": "v0",
-                      "datasource": {
-                        "name": "oaicopilot-sqlite"
-                      },
                       "spec": {
                         "format": "table",
-                        "queryText": "SELECT id, datetime(started_at_unix, 'unixepoch') AS started_at, datetime(ended_at_unix, 'unixepoch') AS ended_at, printf('%02d:%02d:%02d', duration_seconds / 3600, (duration_seconds % 3600) / 60, duration_seconds % 60) AS duration, request_count, process_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, CASE WHEN prompt_tokens >= 1000000 THEN printf('%.2fM', prompt_tokens / 1000000.0) WHEN prompt_tokens >= 1000 THEN printf('%.2fK', prompt_tokens / 1000.0) ELSE printf('%d', prompt_tokens) END AS prompt_tokens, CASE WHEN completion_tokens >= 1000000 THEN printf('%.2fM', completion_tokens / 1000000.0) WHEN completion_tokens >= 1000 THEN printf('%.2fK', completion_tokens / 1000.0) ELSE printf('%d', completion_tokens) END AS completion_tokens, CASE WHEN cached_tokens >= 1000000 THEN printf('%.2fM', cached_tokens / 1000000.0) WHEN cached_tokens >= 1000 THEN printf('%.2fK', cached_tokens / 1000.0) ELSE printf('%d', cached_tokens) END AS cached_tokens, CASE WHEN reasoning_tokens >= 1000000 THEN printf('%.2fM', reasoning_tokens / 1000000.0) WHEN reasoning_tokens >= 1000 THEN printf('%.2fK', reasoning_tokens / 1000.0) ELSE printf('%d', reasoning_tokens) END AS reasoning_tokens FROM sessions WHERE ended_at_unix >= $__from / 1000 AND started_at_unix <= $__to / 1000 ORDER BY ended_at_unix DESC LIMIT 100",
+                        "queryText": "SELECT id, started_at_unix * 1000 AS started_at, ended_at_unix * 1000 AS ended_at, printf('%02d:%02d:%02d', duration_seconds / 3600, (duration_seconds % 3600) / 60, duration_seconds % 60) AS duration, request_count, process_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, CASE WHEN prompt_tokens >= 1000000 THEN printf('%.2fM', prompt_tokens / 1000000.0) WHEN prompt_tokens >= 1000 THEN printf('%.2fK', prompt_tokens / 1000.0) ELSE printf('%d', prompt_tokens) END AS prompt_tokens, CASE WHEN completion_tokens >= 1000000 THEN printf('%.2fM', completion_tokens / 1000000.0) WHEN completion_tokens >= 1000 THEN printf('%.2fK', completion_tokens / 1000.0) ELSE printf('%d', completion_tokens) END AS completion_tokens, CASE WHEN cached_tokens >= 1000000 THEN printf('%.2fM', cached_tokens / 1000000.0) WHEN cached_tokens >= 1000 THEN printf('%.2fK', cached_tokens / 1000.0) ELSE printf('%d', cached_tokens) END AS cached_tokens, CASE WHEN reasoning_tokens >= 1000000 THEN printf('%.2fM', reasoning_tokens / 1000000.0) WHEN reasoning_tokens >= 1000 THEN printf('%.2fK', reasoning_tokens / 1000.0) ELSE printf('%d', reasoning_tokens) END AS reasoning_tokens FROM sessions WHERE ended_at_unix >= $__from / 1000 AND started_at_unix <= $__to / 1000 ORDER BY ended_at_unix DESC LIMIT 100",
                         "queryType": "table",
-                        "rawQueryText": "SELECT id, datetime(started_at_unix, 'unixepoch') AS started_at, datetime(ended_at_unix, 'unixepoch') AS ended_at, printf('%02d:%02d:%02d', duration_seconds / 3600, (duration_seconds % 3600) / 60, duration_seconds % 60) AS duration, request_count, process_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, CASE WHEN prompt_tokens >= 1000000 THEN printf('%.2fM', prompt_tokens / 1000000.0) WHEN prompt_tokens >= 1000 THEN printf('%.2fK', prompt_tokens / 1000.0) ELSE printf('%d', prompt_tokens) END AS prompt_tokens, CASE WHEN completion_tokens >= 1000000 THEN printf('%.2fM', completion_tokens / 1000000.0) WHEN completion_tokens >= 1000 THEN printf('%.2fK', completion_tokens / 1000.0) ELSE printf('%d', completion_tokens) END AS completion_tokens, CASE WHEN cached_tokens >= 1000000 THEN printf('%.2fM', cached_tokens / 1000000.0) WHEN cached_tokens >= 1000 THEN printf('%.2fK', cached_tokens / 1000.0) ELSE printf('%d', cached_tokens) END AS cached_tokens, CASE WHEN reasoning_tokens >= 1000000 THEN printf('%.2fM', reasoning_tokens / 1000000.0) WHEN reasoning_tokens >= 1000 THEN printf('%.2fK', reasoning_tokens / 1000.0) ELSE printf('%d', reasoning_tokens) END AS reasoning_tokens FROM sessions WHERE ended_at_unix >= $__from / 1000 AND started_at_unix <= $__to / 1000 ORDER BY ended_at_unix DESC LIMIT 100"
+                        "rawQueryText": "SELECT id, started_at_unix * 1000 AS started_at, ended_at_unix * 1000 AS ended_at, printf('%02d:%02d:%02d', duration_seconds / 3600, (duration_seconds % 3600) / 60, duration_seconds % 60) AS duration, request_count, process_count, coalesce(nullif(model_names, ''), models) AS models, round(total_cost, 4) AS total_cost, CASE WHEN prompt_tokens >= 1000000 THEN printf('%.2fM', prompt_tokens / 1000000.0) WHEN prompt_tokens >= 1000 THEN printf('%.2fK', prompt_tokens / 1000.0) ELSE printf('%d', prompt_tokens) END AS prompt_tokens, CASE WHEN completion_tokens >= 1000000 THEN printf('%.2fM', completion_tokens / 1000000.0) WHEN completion_tokens >= 1000 THEN printf('%.2fK', completion_tokens / 1000.0) ELSE printf('%d', completion_tokens) END AS completion_tokens, CASE WHEN cached_tokens >= 1000000 THEN printf('%.2fM', cached_tokens / 1000000.0) WHEN cached_tokens >= 1000 THEN printf('%.2fK', cached_tokens / 1000.0) ELSE printf('%d', cached_tokens) END AS cached_tokens, CASE WHEN reasoning_tokens >= 1000000 THEN printf('%.2fM', reasoning_tokens / 1000000.0) WHEN reasoning_tokens >= 1000 THEN printf('%.2fK', reasoning_tokens / 1000.0) ELSE printf('%d', reasoning_tokens) END AS reasoning_tokens FROM sessions WHERE ended_at_unix >= $__from / 1000 AND started_at_unix <= $__to / 1000 ORDER BY ended_at_unix DESC LIMIT 100"
+                      },
+                      "labels": {
+                        "grafana.app/export-label": "frser-sqlite-datasource-1"
                       }
                     },
                     "refId": "A",
@@ -1234,6 +1215,38 @@
                   }
                 },
                 "overrides": [
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "ended_at"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "dateTimeAsLocal"
+                      },
+                      {
+                        "id": "custom.align",
+                        "value": "left"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "started_at"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "dateTimeAsLocal"
+                      },
+                      {
+                        "id": "custom.align",
+                        "value": "left"
+                      }
+                    ]
+                  },
                   {
                     "matcher": {
                       "id": "byName",
@@ -1292,6 +1305,19 @@
             "spec": {
               "x": 12,
               "y": 0,
+              "width": 12,
+              "height": 7,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-10"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 4,
               "width": 6,
               "height": 4,
               "element": {
@@ -1303,8 +1329,8 @@
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 18,
-              "y": 0,
+              "x": 6,
+              "y": 4,
               "width": 6,
               "height": 4,
               "element": {
@@ -1316,8 +1342,21 @@
           {
             "kind": "GridLayoutItem",
             "spec": {
+              "x": 12,
+              "y": 7,
+              "width": 12,
+              "height": 9,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-7"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
               "x": 0,
-              "y": 4,
+              "y": 8,
               "width": 12,
               "height": 8,
               "element": {
@@ -1329,34 +1368,8 @@
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 12,
-              "y": 4,
-              "width": 12,
-              "height": 8,
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-7"
-              }
-            }
-          },
-          {
-            "kind": "GridLayoutItem",
-            "spec": {
               "x": 0,
-              "y": 12,
-              "width": 24,
-              "height": 8,
-              "element": {
-                "kind": "ElementReference",
-                "name": "panel-10"
-              }
-            }
-          },
-          {
-            "kind": "GridLayoutItem",
-            "spec": {
-              "x": 0,
-              "y": 20,
+              "y": 16,
               "width": 24,
               "height": 8,
               "element": {
@@ -1369,9 +1382,9 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 28,
+              "y": 24,
               "width": 24,
-              "height": 8,
+              "height": 7,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-5"
@@ -1382,7 +1395,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 36,
+              "y": 31,
               "width": 24,
               "height": 10,
               "element": {

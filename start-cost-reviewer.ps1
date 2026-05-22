@@ -1,6 +1,7 @@
 param(
     [int]$WatchSeconds = 30,
     [string]$LogsPath = $env:OAICOPILOT_LOGS,
+    [string]$TimeZone = $env:TZ,
     [switch]$Detached
 )
 
@@ -19,8 +20,13 @@ if (-not (Test-Path -LiteralPath $LogsPath)) {
     throw "Logs path does not exist: $LogsPath"
 }
 
+if (-not $TimeZone) {
+    $TimeZone = "Europe/Helsinki"
+}
+
 $env:OAICOPILOT_LOGS = $LogsPath
 $env:INGEST_WATCH_SECONDS = [string]$WatchSeconds
+$env:TZ = $TimeZone
 
 Push-Location $ProjectRoot
 try {

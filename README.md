@@ -24,6 +24,18 @@ To use a different import interval or run containers in the background:
 .\start-cost-reviewer.cmd -WatchSeconds 10 -Detached
 ```
 
+The default table timezone is `Europe/Helsinki`. Override it when needed:
+
+```powershell
+.\start-cost-reviewer.cmd -TimeZone "Europe/Helsinki"
+```
+
+In Docker Desktop, start the whole `cost-reviewer` compose app, not the individual stopped `ingest` container. Docker Desktop's per-container Start button uses `docker start`, which does not start the other service. If only `ingest` is running, use the script above or run:
+
+```powershell
+docker compose up -d --build ingest
+```
+
 ## Watch Mode
 
 The `ingest` container runs continuously by default and imports logs every `INGEST_WATCH_SECONDS` seconds. For a one-shot import instead, override the service command:
