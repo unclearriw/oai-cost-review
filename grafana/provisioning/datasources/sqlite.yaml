@@ -1,0 +1,10 @@
+apiVersion: 1
+
+datasources:
+  - name: OAI Copilot Usage SQLite
+    uid: oaicopilot-sqlite
+    type: frser-sqlite-datasource
+    access: proxy
+    editable: true
+    jsonData:
+      path: /data/usage.sqlite
